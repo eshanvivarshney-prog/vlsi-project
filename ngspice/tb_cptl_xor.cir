@@ -1,0 +1,30 @@
+* CPTL XOR TESTBENCH
+
+.include gate.cir
+
+VDD vdd 0 1.8
+
+
+
+* INPUT A
+VA a 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+
+* INPUT B
+VB b 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+
+* COMPLEMENT OF INPUT B
+VBN bn 0 PULSE(1.8 0 0 100p 100p 4n 8n)
+
+* CPTL XOR 
+X1 a b bn y vdd 0 cptl_xor2
+
+.control
+
+tran 0.1n 16n
+
+set curplottitle="Eshanvi-Q2-2025112008-xor_cptl"
+
+plot  v(y) v(b)+2 v(a)+4
+
+.endc
+.end

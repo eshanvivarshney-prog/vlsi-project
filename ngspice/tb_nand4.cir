@@ -1,0 +1,30 @@
+* NAND4 TESTBENCH
+
+.include gate.cir
+
+VDD vdd 0 1.8
+
+
+*PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod N)
+
+VA a 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VB b 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VC c 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+VD d 0 PULSE(0 1.8 0 100p 100p 16n 32n)
+
+X1 a b c d y vdd 0 nand4
+
+.control
+
+
+
+tran 10p 64n
+
+set curplottitle="Eshanvi-Q2-2025112008-nand4"
+
+plot v(b)+2 v(a)+4 v(d)-2 v(c) v(y)-4
+*plot v(b) v(a) v(d) v(c) v(y)
+
+
+.endc
+.end

@@ -1,0 +1,131 @@
+* 4-BIT REGISTERED CARRY LOOKAHEAD ADDER - PRE LAYOUT SIMULATION
+* Q9: CRITICAL PATH DELAY (C0 -> combinational outputs)
+* Same stimulus and .meas as the post-layout Q9.spice
+
+* cla4.cir already includes gate.cir, pg.cir, carry_gen.cir, sum_gen.cir
+* gate.cir already includes TSMC_180nm.txt
+* so DO NOT include gate.cir or TSMC_180nm.txt again here
+.include cla4.cir
+.include d_ff.cir
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+* POWER SUPPLY
+VDD vdd 0 {SUPPLY}
+
+* CLOCK: 10n period, first rising edge at 10n
+VCLK CLK 0 PULSE(0 {SUPPLY} 10n 50p 50p 4.95n 10n)
+
+* Q9 input: A = 1111 and B = 0000, held constant.
+* C0 rises after the input registers have captured A and B.
+VA0 A0 0 DC {SUPPLY}
+VA1 A1 0 DC {SUPPLY}
+VA2 A2 0 DC {SUPPLY}
+VA3 A3 0 DC {SUPPLY}
+VB0 B0 0 DC 0
+VB1 B1 0 DC 0
+VB2 B2 0 DC 0
+VB3 B3 0 DC 0
+VC0 C0 0 PWL(0 0 25n 0 25.05n {SUPPLY} 40n {SUPPLY})
+
+
+* ==========================================
+* COMPLEMENTARY CLOCK (same as full.cir)
+* ==========================================
+
+XCLKINV CLK nCLK vdd 0 inv
+
+
+* ==========================================
+* STAGE 1: INPUT REGISTERS
+* ==========================================
+* dff pins: D CLK CLKB Q QN vdd gnd
+
+* REGISTER A INPUTS
+XDA0 A0 CLK nCLK AR0 AR0N vdd 0 dff
+XDA1 A1 CLK nCLK AR1 AR1N vdd 0 dff
+XDA2 A2 CLK nCLK AR2 AR2N vdd 0 dff
+XDA3 A3 CLK nCLK AR3 AR3N vdd 0 dff
+
+* REGISTER B INPUTS
+XDB0 B0 CLK nCLK BR0 BR0N vdd 0 dff
+XDB1 B1 CLK nCLK BR1 BR1N vdd 0 dff
+XDB2 B2 CLK nCLK BR2 BR2N vdd 0 dff
+XDB3 B3 CLK nCLK BR3 BR3N vdd 0 dff
+
+
+* ==========================================
+* STAGE 2: COMBINATIONAL CLA  (this is what we measure)
+* ==========================================
+* cla4 pins: A0 A1 A2 A3 B0 B1 B2 B3 C0 S0 S1 S2 S3 C4 vdd gnd
+* Outputs are named S0_comb ... C4_comb so the .meas lines stay the
+* same as post-layout.
+
+XCLA AR0 AR1 AR2 AR3 BR0 BR1 BR2 BR3 C0 S0_comb S1_comb S2_comb S3_comb C4_comb vdd 0 cla4
+
+
+* ==========================================
+* STAGE 3: OUTPUT REGISTERS  (these are the load on the comb outputs)
+* ==========================================
+
+XDS0 S0_comb CLK nCLK S0 S0N vdd 0 dff
+XDS1 S1_comb CLK nCLK S1 S1N vdd 0 dff
+XDS2 S2_comb CLK nCLK S2 S2N vdd 0 dff
+XDS3 S3_comb CLK nCLK S3 S3N vdd 0 dff
+XDC4 C4_comb CLK nCLK C4 C4N vdd 0 dff
+
+
+* OUTPUT LOADS (same as post-layout)
+CL0 S0 0 5f
+CL1 S1 0 5f
+CL2 S2 0 5f
+CL3 S3 0 5f
+CL4 C4 0 5f
+
+
+* ===================== Q9: CRITICAL PATH DELAY =====================
+* Measure from the 50% VDD point on C0 to the 50% point on each output.
+* For A = 1111 and B = 0000, S0-S3 fall and C4 rises when C0 rises.
+
+.control
+tran 10p 40n
+
+meas tran tpd_c0_s0_fall TRIG v(C0) VAL=0.9 RISE=1 TD=20n TARG v(S0_comb) VAL=0.9 FALL=1 TD=20n
+meas tran tpd_c0_s1_fall TRIG v(C0) VAL=0.9 RISE=1 TD=20n TARG v(S1_comb) VAL=0.9 FALL=1 TD=20n
+meas tran tpd_c0_s2_fall TRIG v(C0) VAL=0.9 RISE=1 TD=20n TARG v(S2_comb) VAL=0.9 FALL=1 TD=20n
+meas tran tpd_c0_s3_fall TRIG v(C0) VAL=0.9 RISE=1 TD=20n TARG v(S3_comb) VAL=0.9 FALL=1 TD=20n
+meas tran tpd_c0_c4_rise TRIG v(C0) VAL=0.9 RISE=1 TD=20n TARG v(C4_comb) VAL=0.9 RISE=1 TD=20n
+
+let tpd_max = tpd_c0_s0_fall
+if tpd_c0_s1_fall gt tpd_max
+*gt means greater than
+  let tpd_max = tpd_c0_s1_fall
+end
+if tpd_c0_s2_fall gt tpd_max
+  let tpd_max = tpd_c0_s2_fall
+end
+if tpd_c0_s3_fall gt tpd_max
+  let tpd_max = tpd_c0_s3_fall
+end
+if tpd_c0_c4_rise gt tpd_max
+  let tpd_max = tpd_c0_c4_rise
+end
+
+echo "Q9 delays in seconds:"
+print tpd_c0_s0_fall
+print tpd_c0_s1_fall
+print tpd_c0_s2_fall
+print tpd_c0_s3_fall
+print tpd_c0_c4_rise
+echo "Critical path delay (seconds):"
+print tpd_max
+
+* PLOT: zoom around the C0 edge at 25 ns
+* each signal is shifted up by 2 V so they don't overlap
+set curplottitle="Q9 critical path delay, pre-layout CLA"
+plot v(C0)+10 v(S0_comb)+8 v(S1_comb)+6 v(S2_comb)+4 v(S3_comb)+2 v(C4_comb) xlimit 24n 27n
+.endc
+.end

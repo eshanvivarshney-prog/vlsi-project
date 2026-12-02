@@ -1,0 +1,20 @@
+* INVERTER TESTBENCH
+.include gate.cir
+
+VDD vdd 0 1.8
+VA a 0 PULSE(0 1.8 1n 100p 100p 5n 10n)
+
+X1 a y vdd 0 inv
+
+.control
+
+
+
+tran 0.1n 20n
+
+set curplottitle="Eshanvi-Q2-2025112008-inv"
+
+plot v(a)+2 v(y)
+
+.endc
+.end

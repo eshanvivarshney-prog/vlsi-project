@@ -1,0 +1,23 @@
+* NAND3 TESTBENCH
+
+.include gate.cir
+
+VDD vdd 0 1.8
+
+*PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod N)
+
+VA a 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VB b 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VC c 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+
+X1 a b c y vdd 0 nand3
+
+.control
+tran 0.1n 32n
+
+set curplottitle="Eshanvi-Q2-2025112008-nand3"
+
+plot v(b)+2 v(a)+4 v(c) v(y)-2 
+
+.endc
+.end

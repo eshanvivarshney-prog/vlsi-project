@@ -1,0 +1,39 @@
+* SUM GENERATOR TESTBENCH
+
+.include gate.cir
+.include sum_gen.cir
+
+VDD vdd 0 1.8
+
+
+
+
+* PROPAGATE INPUTS
+VP0 p0 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VP1 p1 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VP2 p2 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+VP3 p3 0 PULSE(0 1.8 0 100p 100p 16n 32n)
+
+* CARRY INPUTS
+VC0 c0 0 PULSE(0 1.8 0 100p 100p 32n 64n)
+VC1 c1 0 PULSE(0 1.8 0 100p 100p 64n 128n)
+VC2 c2 0 PULSE(0 1.8 0 100p 100p 128n 256n)
+VC3 c3 0 PULSE(0 1.8 0 100p 100p 256n 512n)
+
+* SUM GENERATOR INSTANCE
+XSG p0 p1 p2 p3 c0 c1 c2 c3 s0 s1 s2 s3 vdd 0 sum_generator
+
+.control
+
+
+tran 0.1n 1024n
+
+
+
+set curplottitle="Eshanvi-Q2-2025112008-sum"
+
+plot v(s0) v(s1)+2 v(s2)+4 v(s3)+6 v(c0)+8 v(c1)+10 v(c2)+12 v(c3)+14 v(p0)+16 v(p1)+18 v(p2)+20 v(p3)+22
+plot v(s0) v(p0)+2 v(c0)+4
+
+.endc
+.end

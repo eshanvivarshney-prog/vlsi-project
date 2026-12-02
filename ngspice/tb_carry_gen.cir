@@ -1,0 +1,37 @@
+
+* CARRY GENERATOR TESTBENCH
+
+.include gate.cir
+.include carry_gen.cir
+
+VDD vdd 0 1.8
+
+* PROPAGATE INPUTS
+VP0 p0 0 PULSE(0 1.8 0 1n 1n 50n 100n)
+VP1 p1 0 PULSE(0 1.8 0 1n 1n 100n 200n)
+VP2 p2 0 PULSE(0 1.8 0 1n 1n 200n 400n)
+VP3 p3 0 PULSE(0 1.8 0 1n 1n 400n 800n)
+
+* GENERATE INPUTS
+VG0 g0 0 0
+VG1 g1 0 0
+VG2 g2 0 0
+VG3 g3 0 0
+
+* INITIAL CARRY
+VC0 c0 0 PULSE(0 1.8 0 1n 1n 100n 200n)
+
+* CARRY GENERATOR
+XCG p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd 0 carry_generator
+
+.control
+
+tran 1n 1u
+
+
+set curplottitle="Eshanvi-Q2-2025112008-CLA"
+
+plot v(p2)+20 v(p0)+16 v(p3)+22 v(p1)+18 v(c2)+12 v(c0)+8 v(c4)+4 v(c1) v(c3)+14
+
+.endc
+.end
