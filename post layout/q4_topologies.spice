@@ -1,0 +1,15 @@
+.include q4_extracted_cells.spice
+.param SUPPLY=1.8
+.option scale=1
+.temp 27
+
+.subckt cla8_baseline CIN0 A0 B0 A1 B1 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 CLK S0 S1 S2 S3 S4 S5 S6 S7 COUT0 COUT8 vdd gnd
+Xcla0 CIN0 A0 B0 A1 B1 A2 B2 A3 B3 S0 S1 S2 S3 COUT0 CLK vdd gnd MID_CARRY cla4_simd_cell
+Xcla1 MID_CARRY A4 B4 A5 B5 A6 B6 A7 B7 S4 S5 S6 S7 COUT8 CLK vdd gnd CARRY8_COMB cla4_simd_cell
+.ends cla8_baseline
+
+.subckt cla8_simd_q4 CIN0 A0 B0 A1 B1 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 SIMD_MODE CLK S0 S1 S2 S3 S4 S5 S6 S7 COUT0 COUT8 vdd gnd
+Xcarry_gate0 SIMD_MODE CARRY_LO CARRY_HI vdd gnd carry_gate
+Xcla0 CIN0 A0 B0 A1 B1 A2 B2 A3 B3 S0 S1 S2 S3 COUT0 CLK vdd gnd CARRY_LO cla4_simd_cell
+Xcla1 CARRY_HI A4 B4 A5 B5 A6 B6 A7 B7 S4 S5 S6 S7 COUT8 CLK vdd gnd CARRY8_COMB cla4_simd_cell
+.ends cla8_simd_q4
