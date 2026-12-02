@@ -1,0 +1,66 @@
+timestamp 1794337402
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+port "gnd" 5 -16 -24 32 -20 m1
+port "CIN1" 3 204 -3 208 1 m1
+port "vdd" 4 -16 36 32 41 m1
+port "COUT0" 2 89 -2 93 2 m1
+port "SIMD_MODE" 1 -8 -3 -4 1 m1
+node "gnd" 9 177.931 177 -16 ndif 90 38 0 0 0 0 0 0 0 0 0 0 0 0 248 132 0 0 0 0 0 0 0 0 0 0
+node "a_76_n23#" 7 0 76 -23 ndif 420 82 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "gnd" 23 26.8812 68 -23 ndif 120 52 0 0 0 0 0 0 0 0 0 0 0 0 80 48 0 0 0 0 0 0 0 0 0 0
+node "gnd" 9 177.931 -16 -24 m1 90 38 0 0 0 0 0 0 0 0 0 0 0 0 248 132 0 0 0 0 0 0 0 0 0 0
+node "CIN1" 19 75.8952 204 -3 m1 90 38 280 68 0 0 0 0 0 0 0 0 0 0 216 116 0 0 0 0 0 0 0 0 0 0
+node "vdd" 12 118.769 172 10 pdif 0 0 280 68 0 0 0 0 0 0 0 0 0 0 350 150 0 0 0 0 0 0 0 0 0 0
+node "nCIN1" 277 330.466 76 12 pdif 180 58 320 112 0 0 0 0 0 0 120 116 0 0 559 342 0 0 0 0 0 0 0 0 0 0
+equiv "nCIN1" "nCIN1"
+node "vdd" 70 7.90479e-14 68 12 pdif 0 0 240 104 0 0 0 0 0 0 0 0 0 0 291 132 0 0 0 0 0 0 0 0 0 0
+node "vdd" 12 118.769 -16 36 m1 0 0 280 68 0 0 0 0 0 0 0 0 0 0 350 150 0 0 0 0 0 0 0 0 0 0
+node "COUT0" 239 131.324 89 -2 m1 0 0 0 0 0 0 0 0 0 0 140 136 0 0 32 24 0 0 0 0 0 0 0 0 0 0
+node "nSIMD_MODE" 259 304.004 8 -16 ndif 90 38 280 68 0 0 0 0 0 0 140 136 0 0 326 212 0 0 0 0 0 0 0 0 0 0
+equiv "nSIMD_MODE" "nSIMD_MODE"
+node "SIMD_MODE" 200 156.74 -8 -3 m1 0 0 0 0 0 0 0 0 0 0 120 116 0 0 56 36 0 0 0 0 0 0 0 0 0 0
+node "w_164_3#" 1312 1639.18 164 3 nw 0 0 0 0 1632 164 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "w_62_4#" 1306 1932.47 62 4 nw 0 0 0 0 1924 178 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "w_n16_3#" 1312 1639.18 -16 3 nw 0 0 0 0 1632 164 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "CIN1" "w_164_3#" 22.8732
+cap "gnd" "nSIMD_MODE" 41.238
+cap "vdd" "nSIMD_MODE" 180.9
+cap "w_62_4#" "vdd" 136.617
+cap "SIMD_MODE" "nSIMD_MODE" 32.9904
+cap "COUT0" "vdd" 180.9
+cap "w_62_4#" "nCIN1" 123.7
+cap "COUT0" "nCIN1" 228.411
+cap "nCIN1" "gnd" 54.984
+cap "CIN1" "gnd" 41.238
+cap "w_n16_3#" "vdd" 79.7502
+cap "w_62_4#" "nSIMD_MODE" 76.39
+cap "w_n16_3#" "SIMD_MODE" 70.58
+cap "w_62_4#" "COUT0" 76.39
+cap "SIMD_MODE" "gnd" 54.984
+cap "nCIN1" "vdd" 109.968
+cap "CIN1" "nCIN1" 32.9904
+cap "vdd" "w_164_3#" 79.7502
+cap "w_164_3#" "nCIN1" 106.371
+cap "w_n16_3#" "nSIMD_MODE" 22.8732
+fet nfet 186 -16 187 -15 20 24 "Gnd!" "nCIN1" 4 0 "gnd" 10 0 "CIN1" 10 0
+fet nfet 97 -23 98 -22 40 44 "Gnd!" "COUT0" 4 0 "a_76_n23#" 20 0 "nCIN1" 20 0
+fet nfet 74 -23 75 -22 40 44 "Gnd!" "nSIMD_MODE" 4 0 "gnd" 20 0 "a_76_n23#" 20 0
+fet nfet 6 -16 7 -15 20 24 "Gnd!" "SIMD_MODE" 4 0 "gnd" 10 0 "nSIMD_MODE" 10 0
+fet pfet 186 10 187 11 40 44 "w_164_3#" "nCIN1" 4 0 "vdd" 20 0 "CIN1" 20 0
+fet pfet 97 12 98 13 40 44 "w_62_4#" "COUT0" 4 0 "vdd" 20 0 "nCIN1" 20 0
+fet pfet 74 12 75 13 40 44 "w_62_4#" "nSIMD_MODE" 4 0 "vdd" 20 0 "nCIN1" 20 0
+fet pfet 6 10 7 11 40 44 "w_n16_3#" "SIMD_MODE" 4 0 "vdd" 20 0 "nSIMD_MODE" 20 0
+subcap "nCIN1" -330.466
+subcap "vdd" -47.7009
+subcap "COUT0" -137.642
+subcap "w_62_4#" -1114.88
+subcap "gnd" -95.5008
+subcap "vdd" -68.4468
+subcap "nCIN1" -135.253
+subcap "COUT0" -17.43
+subcap "w_164_3#" -956.189
+subcap "gnd" -86.853

@@ -1,0 +1,50 @@
+* NGSPICE file created from /home/eshan/vlsi/assignment_2/nor5.ext - technology: scmos
+
+.global Vdd Gnd 
+
+
+* Top level circuit /home/eshan/vlsi/assignment_2/nor5
+
+M1000 a_9_30# A VDD w_n15_24# pfet w=10.8u l=0.18u
++  ad=15.552p pd=24.48u as=6.804p ps=22.86u
+M1001 Y A GND Gnd nfet w=0.9u l=0.18u
++  ad=2.592p pd=14.76u as=2.43p ps=14.4u
+M1002 Y E a_67_30# w_n15_24# pfet w=10.8u l=0.18u
++  ad=7.776p pd=23.04u as=24.3p ps=26.1u
+M1003 Y E GND Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 a_49_30# c a_27_30# w_n15_24# pfet w=10.8u l=0.18u
++  ad=15.552p pd=24.48u as=19.44p ps=25.2u
+M1005 Y d GND Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 Y c GND Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1007 a_27_30# B a_9_30# w_n15_24# pfet w=10.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1008 a_67_30# d a_49_30# w_n15_24# pfet w=10.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1009 Y B GND Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 B Y 0.12fF
+C1 B w_n15_24# 0.07fF
+C2 Y E 0.18fF
+C3 Y d 0.12fF
+C4 w_n15_24# E 0.07fF
+C5 d w_n15_24# 0.07fF
+C6 Y GND 0.24fF
+C7 Y c 0.12fF
+C8 c w_n15_24# 0.07fF
+C9 Y w_n15_24# 0.02fF
+C10 A w_n15_24# 0.07fF
+C11 VDD w_n15_24# 0.20fF
+C12 GND Gnd 0.33fF
+C13 Y Gnd 0.28fF
+C14 VDD Gnd 0.39fF
+C15 E Gnd -0.17fF
+C16 d Gnd 0.21fF
+C17 c Gnd 0.21fF
+C18 B Gnd 0.21fF
+C19 A Gnd 0.21fF
+C20 w_n15_24# Gnd 17.62fF
+.end
+

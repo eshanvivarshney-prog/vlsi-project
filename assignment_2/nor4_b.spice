@@ -1,0 +1,43 @@
+* NGSPICE file created from nor4_b.ext - technology: scmos
+
+.global Vdd Gnd 
+
+
+* Top level circuit nor4_b
+
+M1000 a_9_30# A vdd w_n15_24# pfet w=7.2u l=0.18u
++  ad=10.368p pd=17.28u as=4.536p ps=15.66u
+M1001 y A gnd Gnd nfet w=0.9u l=0.18u
++  ad=2.106p pd=11.88u as=1.944p ps=11.52u
+M1002 a_49_30# c a_27_30# w_n15_24# pfet w=7.2u l=0.18u
++  ad=10.368p pd=17.28u as=12.96p ps=18u
+M1003 y d gnd Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 y c gnd Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1005 a_27_30# B a_9_30# w_n15_24# pfet w=7.2u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 y d a_49_30# w_n15_24# pfet w=7.2u l=0.18u
++  ad=7.128p pd=16.38u as=0p ps=0u
+M1007 y B gnd Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 y B 0.12fF
+C1 vdd w_n15_24# 0.14fF
+C2 c y 0.12fF
+C3 w_n15_24# y 0.02fF
+C4 gnd y 0.20fF
+C5 d w_n15_24# 0.06fF
+C6 w_n15_24# B 0.06fF
+C7 c w_n15_24# 0.06fF
+C8 w_n15_24# A 0.06fF
+C9 d y 0.16fF
+C10 gnd Gnd 0.33fF
+C11 y Gnd 0.36fF
+C12 vdd Gnd 0.27fF
+C13 d Gnd 0.26fF
+C14 c Gnd 0.26fF
+C15 B Gnd 0.26fF
+C16 A Gnd 0.26fF
+C17 w_n15_24# Gnd 9.15fF
+.end
+

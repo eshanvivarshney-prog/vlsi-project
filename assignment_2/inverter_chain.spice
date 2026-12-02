@@ -1,0 +1,36 @@
+* SPICE3 file created from inverter_chain.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 mid in GND Gnd nfet w=4 l=2
++  ad=20 pd=18 as=40 ps=36
+M1001 mid in VDD w_n8_4# pfet w=8 l=2
++  ad=40 pd=26 as=80 ps=52
+
+
+M1002 out mid GND Gnd nfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+M1003 out mid VDD w_42_4# pfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+
+
+C0 w_n8_4# VDD 0.07fF
+C1 w_n8_4# in 0.08fF
+C2 w_42_4# mid 0.08fF
+C3 w_42_4# VDD 0.07fF
+C4 GND out 0.07fF
+C5 mid out 0.05fF
+C6 VDD out 0.12fF
+C7 mid GND 0.11fF
+C8 VDD mid 0.12fF
+C9 GND in 0.04fF
+C10 mid in 0.05fF
+C11 w_42_4# out 0.04fF
+C12 w_n8_4# mid 0.04fF
+C13 GND Gnd 0.29fF
+C14 out Gnd 0.07fF
+C15 VDD Gnd 0.13fF
+C16 mid Gnd 0.29fF
+C17 in Gnd 0.16fF
+C18 w_42_4# Gnd 0.58fF
+C19 w_n8_4# Gnd 0.58fF
