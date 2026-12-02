@@ -1,0 +1,76 @@
+* 4-INPUT CMOS NOR GATE - POST LAYOUT SIMULATION
+*  (nor4_b.ext), parasitics included
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC C 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 4n 8n)
+VD D 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 8n 16n)
+
+* PULL-UP NETWORK: FOUR PMOS IN SERIES (body tied to vdd)
+M1000 N1 A vdd vdd CMOSP W=7.2u L=0.18u AD=10.368p PD=17.28u AS=4.536p PS=15.66u
+M1005 N2 B N1 vdd CMOSP W=7.2u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1002 N3 C N2 vdd CMOSP W=7.2u L=0.18u AD=10.368p PD=17.28u AS=12.96p PS=18u
+M1006 Y D N3 vdd CMOSP W=7.2u L=0.18u AD=7.128p PD=16.38u AS=0p PS=0u
+
+* PULL-DOWN NETWORK: FOUR NMOS IN PARALLEL
+M1001 Y A 0 0 CMOSN W=0.9u L=0.18u AD=2.106p PD=11.88u AS=1.944p PS=11.52u
+M1007 Y B 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1004 Y C 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1003 Y D 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* EXTRACTED PARASITIC CAPACITANCES
+* (n-well node merged into vdd, gnd/Gnd merged into 0)
+C0 Y B 0.12f
+C2 C Y 0.12f
+C3 vdd Y 0.02f
+C4 Y 0 0.20f
+C5 D vdd 0.06f
+C6 B vdd 0.06f
+C7 C vdd 0.06f
+C8 A vdd 0.06f
+C9 D Y 0.16f
+C11 Y 0 0.36f
+C12 vdd 0 0.27f
+C13 D 0 0.26f
+C14 C 0 0.26f
+C15 B 0 0.26f
+C16 A 0 0.26f
+C17 vdd 0 9.15f
+
+* TRANSIENT ANALYSIS
+.control
+
+* Run simulation first (D has a 16n period, two cycles = 32n)
+tran 10p 32n
+
+* Set plot window title after tran execution
+set curplottitle="eshanvi 2025112008 nor4"
+
+* Background and grid configuration
+set color0=white
+set color1=black
+
+* Waveform colors: A red, B green, C yellow, D blue, Y magenta
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+set color6=magenta
+
+* Plot with offsets so traces don't overlap
+plot v(A)+8 v(B)+6 v(C)+4 v(D)+2 v(Y)
+
+.endc
+
+.end

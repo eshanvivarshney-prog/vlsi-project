@@ -1,0 +1,59 @@
+* 2-INPUT CMOS NOR GATE - POST LAYOUT SIMULATION
+*  (nor2.ext), parasitics included
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+
+* PULL-UP NETWORK: TWO PMOS IN SERIES (body tied to vdd)
+M1000 N1 A vdd vdd CMOSP W=40 L=2 AD=640 PD=112 AS=280 PS=94
+M1002 Y B N1 vdd CMOSP W=40 L=2 AD=280 PD=94 AS=0 PS=0
+
+* PULL-DOWN NETWORK: TWO NMOS IN PARALLEL
+M1001 Y A 0 0 CMOSN W=10 L=2 AD=120 PD=64 AS=120 PS=64
+M1003 Y B 0 0 CMOSN W=10 L=2 AD=0 PD=0 AS=0 PS=0
+
+* EXTRACTED PARASITIC CAPACITANCES
+* (n-well node merged into vdd, GND/Gnd merged into 0)
+C0 A vdd 0.06f
+C1 Y vdd 0.02f
+C2 Y B 0.16f
+C3 Y 0 0.11f
+C5 B vdd 0.06f
+C7 Y 0 0.22f
+C8 vdd 0 0.13f
+C9 B 0 0.27f
+C10 A 0 0.27f
+C11 vdd 0 3.42f
+
+* TRANSIENT ANALYSIS
+.control
+
+* Run simulation first (B has a 4n period, two cycles = 8n)
+tran 10p 8n
+
+* Set plot window title after tran execution
+set curplottitle="eshanvi 2025112008 nor2"
+
+
+* Waveform colors: A red, B green, Y yellow
+set color2=red
+set color3=green
+set color4=yellow
+
+* Plot with offsets so traces don't overlap
+plot v(A)+4 v(B)+2 v(Y)
+
+.endc
+
+.end

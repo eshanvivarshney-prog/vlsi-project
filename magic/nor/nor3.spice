@@ -1,0 +1,69 @@
+* 3-INPUT CMOS NOR GATE - POST LAYOUT SIMULATION
+*  (nor3.ext), parasitics included
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC C 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 4n 8n)
+
+* PULL-UP NETWORK: THREE PMOS IN SERIES (body tied to vdd)
+M1000 N1 A vdd vdd CMOSP W=5.4u L=0.18u AD=7.776p PD=13.68u AS=3.402p PS=12.06u
+M1004 N2 B N1 vdd CMOSP W=5.4u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1002 Y C N2 vdd CMOSP W=5.4u L=0.18u AD=3.402p PD=12.06u AS=9.72p PS=14.4u
+
+* PULL-DOWN NETWORK: THREE NMOS IN PARALLEL
+M1001 Y A 0 0 CMOSN W=0.9u L=0.18u AD=1.458p PD=8.64u AS=1.458p PS=8.64u
+M1003 Y C 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1005 Y B 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* EXTRACTED PARASITIC CAPACITANCES
+* (n-well node merged into vdd, gnd/Gnd merged into 0)
+C0 B vdd 0.06f
+C1 vdd Y 0.02f
+C2 Y 0 0.15f
+C4 C vdd 0.06f
+C5 A vdd 0.06f
+C6 B Y 0.12f
+C7 C Y 0.16f
+C9 Y 0 0.29f
+C10 vdd 0 0.20f
+C11 C 0 0.26f
+C12 B 0 0.26f
+C13 A 0 0.26f
+C14 vdd 0 6.17f
+
+* TRANSIENT ANALYSIS
+.control
+
+* Run simulation first (C has an 8n period, two cycles = 16n)
+tran 10p 16n
+
+* Set plot window title after tran execution
+set curplottitle="eshanvi 2025112008 nor3"
+
+* Background and grid configuration
+set color0=white
+set color1=black
+
+* Waveform colors: A red, B green, C yellow, Y blue
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+
+* Plot with offsets so traces don't overlap
+plot v(A)+6 v(B)+4 v(C)+2 v(Y)
+
+.endc
+
+.end
